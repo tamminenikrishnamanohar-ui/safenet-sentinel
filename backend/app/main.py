@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from app.security.url_analyzer import analyze_url
@@ -10,6 +11,15 @@ app = FastAPI(
     title="SafeNet Sentinel",
     description="AI-powered security threat detection system",
     version="1.0.0"
+)
+
+# Allow requests from the VS Code Live Server frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 
