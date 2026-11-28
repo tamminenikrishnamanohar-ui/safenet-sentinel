@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNet Sentinel | URL Security Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SafeNet Sentinel</h2>
+                <span>Digital Security Agent</span>
+            </div>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span>
+            Security Scanner
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="tag">B/STACK RAG-A-THON 2026</span>
+            <h1>Stay Safe in the <span>Digital World.</span></h1>
+            <p>Analyze suspicious URLs and identify potential security threats before you visit them.</p>
+        </section>
+
+        <section class="scanner card">
+            <h2>URL Security Scanner</h2>
+            <p>Enter a website URL to check its security risk.</p>
+
+            <div class="input-area">
+                <input type="url" id="urlInput"
+                    placeholder="https://example.com"
+                    autocomplete="url">
+                <button id="analyzeBtn" onclick="analyzeURL()">Analyze URL</button>
+            </div>
+            <p class="hint">Your URL will be analyzed by the SafeNet Sentinel security engine.</p>
+            <p id="errorMessage" class="error"></p>
+        </section>
+
+        <section id="results" class="results hidden">
+            <h2 class="section-heading">Analysis Results</h2>
+
+            <div class="result-grid">
+                <div class="card score-card">
+                    <p class="muted">Risk Score</p>
+                    <div class="score-number" id="riskScore">0</div>
+                    <p class="muted">Out of 100</p>
+                </div>
+
+                <div class="card level-card">
+                    <p class="muted">Risk Classification</p>
+                    <h2 id="riskLevel">LOW</h2>
+                    <p id="riskMessage">Analysis complete.</p>
+                </div>
+            </div>
+
+            <div class="card details-card">
+                <h3>Scanned URL</h3>
+                <p id="scannedURL" class="url-text"></p>
+                <div class="progress-track">
+                    <div id="scoreBar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="card details-card">
+                <h3>Security Findings</h3>
+                <ul id="findingsList"></ul>
+            </div>
+        </section>
+
+        <footer>
+            <p>SafeNet Sentinel | Team Hallucination Nation</p>
+            <p>AI-powered Digital Security Agent · B/STACK RAG-A-THON 2026</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

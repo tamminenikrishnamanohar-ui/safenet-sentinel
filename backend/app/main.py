@@ -9,14 +9,15 @@ from app.security.url_analyzer import analyze_url
 # Create FastAPI application
 app = FastAPI(
     title="SafeNet Sentinel",
-    description="AI-powered security threat detection system",
+    description="Digital Security Agent - B/STACK RAG-A-THON 2026",
     version="1.0.0"
 )
 
-# Allow requests from the VS Code Live Server frontend
+
+# Allow frontend requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500"],
+    allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
@@ -48,10 +49,8 @@ def health_check():
     }
 
 
-# URL security analysis
+# Analyze URL
 @app.post("/analyze")
 def analyze(request: URLRequest):
-
     result = analyze_url(request.url)
-
     return result
