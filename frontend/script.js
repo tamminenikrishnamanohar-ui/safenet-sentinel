@@ -1,4 +1,4 @@
-const API_BASE_URL = "http" + ":" + "/" + "/" + "127.0.0.1:8000";
+const API_BASE_URL = "https" + ":" + "/" + "/" + "safenet-sentinel-mtrd.vercel.app";
 const API_URL = API_BASE_URL + "/analyze";
 
 async function analyzeURL() {
